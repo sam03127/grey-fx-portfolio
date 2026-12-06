@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GREY FX — Welcome to Grey FX</title>
+  <meta name="description" content="A GREY FX studio portfolio where a ribbon of live video work sweeps through space, then lands in a grid.">
+  <script type="importmap">{"imports":{"three":"./assets/three.module.js"}}</script>
+  <style>
+@font-face{font-family:'IBM Plex Mono';src:url('./assets/ibm-plex-mono-400.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('./assets/ibm-plex-mono-500.woff2') format('woff2');font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:'Inter Tight';src:url('./assets/inter-tight.woff2') format('woff2');font-style:normal;font-weight:400 600;font-display:swap}
+:root{--bg:#0a0a0b;--ink:#f4f1ea;--mid:#8d8b86;--line:rgba(244,241,234,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#track{height:900vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+.hl{position:absolute;left:0;right:0;font-weight:400;font-size:clamp(40px,6.7vw,130px);line-height:1;letter-spacing:-.055em;white-space:nowrap;text-align:center;will-change:transform}
+#l1{top:calc(50% - .98em)}
+#l2{top:calc(50% + .03em)}
+#l1 span,#l2 span{display:inline-block}
+#l1 span{margin-right:15vw}
+#l2 span{margin-left:15vw}
+#cap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:15em;text-align:center;font-size:clamp(9px,.74vw,13px);font-weight:500;line-height:1.3;letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.top{position:absolute;left:32px;right:32px;top:26px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.top{justify-content:flex-start}.acts{margin-left:auto}
+#pager{display:flex;margin:-26px 0 0 28px;pointer-events:auto}
+#pager span{display:grid;place-items:center;width:44px;height:50px;border:1px solid var(--line);border-top:0;margin-left:-1px;font:400 11px 'IBM Plex Mono',monospace;color:var(--mid)}
+#glow{position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(rgba(244,241,234,.1),rgba(244,241,234,0))}
+#cross{position:absolute;left:32px;right:32px;top:37.5%;height:1px;background:var(--line)}
+#cross i{position:absolute;left:50%;top:-.62em;margin-left:-.3em;font:400 13px 'IBM Plex Mono',monospace;color:var(--mid);background:var(--bg);padding:0 .3em;line-height:1.2}
+.logo{display:flex;align-items:center;gap:0;font-size:0;line-height:0}
+.logo img{display:block;width:56px;height:56px;object-fit:contain;mix-blend-mode:screen}
+.acts{display:flex;align-items:center;gap:7px;pointer-events:auto}
+.acts a,.acts button{display:flex;align-items:center;gap:9px;height:32px;padding:0 15px;border:1px solid rgba(244,241,234,.55);border-radius:99px;color:var(--ink);background:transparent;text-decoration:none;font:500 12px 'Inter Tight',system-ui,sans-serif;letter-spacing:.06em;cursor:pointer;transition:background .2s,color .2s}
+.acts a:hover,.acts button:hover{background:var(--ink);color:var(--bg)}
+.acts a i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.acts a b{display:block;width:13px;height:7px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
+#hint{position:absolute;left:50%;top:33px;transform:translateX(-50%);font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--ink);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.bot{position:absolute;left:32px;right:32px;bottom:26px;display:grid;grid-template-columns:1fr auto;align-items:end;font-size:12.5px;line-height:1.35;pointer-events:none}
+.bot p{color:var(--ink);max-width:21em}
+.bot .mid{justify-self:center;font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em}
+.bot .mid s{text-decoration:none;color:var(--mid);margin:0 .9em}
+.bot .r{justify-self:end;display:flex;gap:12px;align-items:center;font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em}
+.bot .r:after{content:"";width:22px;height:1px;background:var(--ink)}
+.bot a{pointer-events:auto}
+.create-project{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:99px;color:var(--ink);font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.04em;text-decoration:none;transition:background .2s,color .2s}
+.create-project:hover{background:var(--ink);color:var(--bg)}
+#siteMenu{width:min(720px,94vw);max-width:none;max-height:88svh;overflow:auto;padding:clamp(24px,5vw,56px);border:1px solid var(--line);border-radius:18px;background:#111;color:var(--ink);box-shadow:0 28px 100px rgba(0,0,0,.7)}
+#siteMenu[open]{animation:menuEnter .32s cubic-bezier(.2,.8,.2,1) both}
+#siteMenu::backdrop{background:rgba(0,0,0,.76);backdrop-filter:blur(8px);animation:backdropEnter .32s ease both}
+@keyframes menuEnter{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes backdropEnter{from{opacity:0}to{opacity:1}}
+.menu-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--mid)}
+.menu-close,.menu-back{border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--ink);padding:9px 13px;font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.06em;cursor:pointer;transition:background .2s,color .2s}
+.menu-close:hover,.menu-back:hover{background:var(--ink);color:var(--bg)}
+.menu-view[hidden]{display:none}
+.menu-view.active{animation:viewEnter .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes viewEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.menu-title{font-size:clamp(32px,5vw,54px);font-weight:400;letter-spacing:-.05em;line-height:1;margin-bottom:24px}
+.menu-list{display:grid}
+.menu-action{display:flex;align-items:center;justify-content:space-between;width:100%;padding:17px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;text-decoration:none;font:400 clamp(18px,2.4vw,25px) 'Inter Tight',system-ui,sans-serif;cursor:pointer;transition:padding .22s,color .22s}
+.menu-action:hover{padding-left:10px;color:#c7c1b4}
+#createView>.menu-title,#aboutView>.menu-title{margin-top:24px}
+.menu-action span:last-child{font:400 14px 'IBM Plex Mono',monospace;color:var(--mid)}
+.menu-copy{max-width:62ch;color:#c9c7c1;font-size:15px;line-height:1.75}
+.menu-copy p+p{margin-top:14px}
+.menu-copy strong{color:var(--ink);font-weight:600}
+.menu-form{display:grid;gap:16px}
+.menu-form label{display:grid;gap:7px;color:var(--mid);font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.07em;text-transform:uppercase}
+.menu-form label.consent{display:flex;align-items:flex-start;gap:10px;color:#c9c7c1;font:400 13px/1.5 'Inter Tight',system-ui,sans-serif;letter-spacing:normal;text-transform:none}
+.menu-form .consent input{flex:none;width:17px;height:17px;margin-top:2px;accent-color:var(--ink)}
+.menu-form input,.menu-form textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:8px;outline:none;background:#0a0a0b;color:var(--ink);font:400 15px 'Inter Tight',system-ui,sans-serif;letter-spacing:normal;text-transform:none;transition:border-color .2s}
+.menu-form input:focus,.menu-form textarea:focus{border-color:rgba(244,241,234,.6)}
+.menu-form textarea{min-height:110px;resize:vertical}
+.menu-submit{justify-self:start;padding:12px 17px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.05em;cursor:pointer;transition:transform .2s}
+.menu-submit:hover{transform:translateY(-2px)}
+#formStatus{min-height:1.4em;color:var(--mid);font-size:13px;line-height:1.5}
+#dmLink{display:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+#legalView .menu-copy{max-width:none}
+#legalView h3{margin:24px 0 8px;color:var(--ink);font-size:17px;font-weight:500}
+#legalView .policy-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+#legalView .policy-nav a{padding:7px 10px;border:1px solid var(--line);border-radius:99px;color:var(--ink);font:400 9px 'IBM Plex Mono',monospace;text-decoration:none}
+#legalView .policy-nav a:hover{background:var(--ink);color:var(--bg)}
+#cookieNotice{position:fixed;left:50%;bottom:18px;z-index:20;display:flex;align-items:center;gap:18px;width:min(620px,calc(100vw - 32px));padding:15px 17px;border:1px solid var(--line);border-radius:12px;background:#151515;color:var(--ink);box-shadow:0 14px 50px rgba(0,0,0,.5);transform:translateX(-50%);font-size:13px;line-height:1.45}
+#cookieNotice[hidden]{display:none}
+#cookieNotice button{flex:none;padding:8px 11px;border:1px solid rgba(244,241,234,.45);border-radius:99px;background:transparent;color:var(--ink);font:500 9px 'IBM Plex Mono',monospace;cursor:pointer}
+#cookieNotice button:hover{background:var(--ink);color:var(--bg)}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.visually-hidden:focus,.visually-hidden:focus-within{z-index:30;top:82px;left:24px;width:auto;height:auto;margin:0;padding:12px 16px;overflow:visible;clip:auto;border:1px solid var(--line);border-radius:8px;background:#111;color:var(--ink);white-space:normal}
+.visually-hidden button{display:block;width:100%;padding:7px;border:0;background:transparent;color:inherit;text-align:left;font:400 12px 'Inter Tight',system-ui,sans-serif;cursor:pointer}
+.visually-hidden button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#rule{position:absolute;left:3.5vw;right:3.5vw;top:50%;height:1px;background:var(--line);transform-origin:left;transform:scaleX(0)}
+#openProject{position:absolute;left:0;top:0;padding:10px 15px;border:0;background:var(--ink);color:var(--bg);border-radius:99px;font:600 11.5px 'Inter Tight',system-ui,sans-serif;letter-spacing:.04em;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.94);transition:opacity .16s,transform .2s;white-space:nowrap;z-index:5;cursor:pointer}
+#openProject.visible{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+#projectDialog{width:min(900px,92vw);max-width:none;padding:14px;border:1px solid var(--line);border-radius:12px;background:#111;color:var(--ink);box-shadow:0 24px 80px rgba(0,0,0,.65)}
+#projectDialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(8px)}
+#projectDialog video{display:block;width:100%;max-height:76vh;object-fit:contain;background:#050505;border-radius:6px}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 12px;font-size:14px}
+#closeProject{border:1px solid var(--line);border-radius:99px;padding:7px 12px;background:transparent;color:var(--ink);font:500 11px 'IBM Plex Mono',monospace;cursor:pointer}
+#explore{position:absolute;left:50%;bottom:72px;z-index:4;transform:translate(-50%,16px);height:38px;padding:0 18px;border:1px solid rgba(244,241,234,.55);border-radius:99px;background:var(--bg);color:var(--ink);font:500 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s,background .2s,color .2s}
+#explore.visible{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#explore:hover{background:var(--ink);color:var(--bg)}
+@media (max-width:760px){
+  .top{left:18px;right:18px;top:18px}.logo img{width:44px;height:44px}.bot{left:18px;right:18px;bottom:18px;grid-template-columns:1fr auto}.bot .mid{display:none}
+  #hint,#pager{display:none}.bot p{max-width:17em;font-size:11px}.bot .r{gap:6px;max-width:52vw;flex-wrap:wrap;justify-content:flex-end;font-size:9px}.create-project{min-height:30px;padding:0 8px;font-size:8px}
+  #siteMenu{max-height:90svh;padding:24px;border-radius:14px}.menu-head{margin-bottom:24px}.menu-title{margin-bottom:18px}.menu-action{padding:15px 0}.menu-copy{font-size:14px;line-height:1.65}
+  #cookieNotice{bottom:12px;align-items:flex-start;font-size:12px}
+}
+  </style>
+</head>
+<body>
+<div id="track">
+  <main class="stage" id="stage">
+    <h1 aria-label="Welcome to Grey FX">
+      <div class="hl" id="l1" aria-hidden="true"><span>WELCOME TO</span></div>
+      <div class="hl" id="l2" aria-hidden="true"><span>GREY FX</span></div>
+    </h1>
+    <div id="cap">Exploring ideas through daily design practice.</div>
+    <div id="glow"></div>
+    <div id="cross"><i>+</i></div>
+    <div id="rule"></div>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="hint">START A PROJECT &nbsp;→</div>
+    <header class="top">
+      <a class="logo" href="#" aria-label="GREY FX home"><img src="./assets/grey-fx-logo.jpg" alt="GREY FX"></a>
+      <div id="pager"><span>←</span><span>→</span></div>
+      <nav class="acts"><a href="https://www.instagram.com/greyfx.co?utm_source=ig_web_button_share_sheet&amp;knvt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer"><i></i>CONTACT</a><button id="menuToggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="siteMenu">MENU<b></b></button></nav>
+    </header>
+    <footer class="bot">
+      <div class="mid">VISUALS<s>/</s>FILM<s>/</s>MUSIC<s>/</s>EXPERIMENTS</div>
+      <div class="r">
+        <a class="create-project" href="https://www.instagram.com/greyfx.co?utm_source=ig_web_button_share_sheet&amp;knvt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">CREATE YOUR OWN PROJECTS</a>
+        <span>VIEW SHOWREEL</span>
+      </div>
+    </footer>
+    <button id="openProject" type="button" aria-label="Open project">OPEN PROJECT</button>
+    <button id="explore" type="button">EXPLORE MORE PROJECTS</button>
+    <nav class="visually-hidden" aria-label="All projects">
+      <button type="button" data-project-index="0">Open Christmas 3 project</button>
+      <button type="button" data-project-index="1">Open Christmas 2 project</button>
+      <button type="button" data-project-index="2">Open Christmas 1 project</button>
+      <button type="button" data-project-index="3">Open Birthday 2 project</button>
+      <button type="button" data-project-index="4">Open Memories project</button>
+      <button type="button" data-project-index="5">Open BF Day project</button>
+      <button type="button" data-project-index="6">Open Sorry project</button>
+      <button type="button" data-project-index="7">Open Birthday project</button>
+      <button type="button" data-project-index="8">Open October 1 project</button>
+    </nav>
+  </main>
+</div>
+<dialog id="projectDialog" aria-label="Project video">
+  <div class="dialog-head"><strong id="projectTitle"></strong><button id="closeProject" type="button">CLOSE ×</button></div>
+  <video id="projectPlayer" controls playsinline></video>
+</dialog>
+<dialog id="siteMenu" aria-labelledby="menuHeading">
+  <div class="menu-head"><span>GREY FX / MENU</span><button class="menu-close" id="menuClose" type="button">CLOSE ×</button></div>
+  <section class="menu-view active" id="menuHome">
+    <h2 class="menu-title" id="menuHeading">What can we make?</h2>
+    <div class="menu-list">
+      <button class="menu-action" id="seeProjects" type="button"><span>See our projects</span><span>01 ↗</span></button>
+      <button class="menu-action" id="startProject" type="button"><span>Create your own project</span><span>02 ↗</span></button>
+      <a class="menu-action" href="https://www.instagram.com/greyfx.co?utm_source=ig_web_button_share_sheet&amp;knvt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer"><span>Contact us</span><span>03 ↗</span></a>
+      <button class="menu-action" id="aboutButton" type="button"><span>About us</span><span>04 ↗</span></button>
+      <button class="menu-action" id="legalButton" type="button"><span>Privacy &amp; policies</span><span>05 ↗</span></button>
+    </div>
+  </section>
+  <section class="menu-view" id="createView" hidden>
+    <button class="menu-back" type="button" data-menu-back>← BACK</button>
+    <h2 class="menu-title">Create your own project</h2>
+    <form class="menu-form" id="projectInquiry">
+      <label>First name<input name="firstName" autocomplete="given-name" required maxlength="80" placeholder="Your first name"></label>
+      <label>Project idea<textarea name="projectIdea" required maxlength="1200" placeholder="Tell us what you have in mind"></textarea></label>
+      <label class="consent"><input name="ageConsent" type="checkbox" required><span>I confirm I am 18 or older, or that a parent/guardian is submitting or approving this inquiry. I will not include a child's personal or sensitive details.</span></label>
+      <label class="consent"><input name="messageConsent" type="checkbox" required><span>I agree to have the details above copied to my clipboard and to open Instagram. This site does not send the message automatically.</span></label>
+      <button class="menu-submit" type="submit">CONTINUE TO INSTAGRAM DM ↗</button>
+      <p id="formStatus" aria-live="polite"></p>
+      <a id="dmLink" href="https://ig.me/m/greyfx.co" target="_blank" rel="noopener noreferrer">Open Grey FX Instagram DM</a>
+    </form>
+  </section>
+  <section class="menu-view" id="aboutView" hidden>
+    <button class="menu-back" type="button" data-menu-back>← BACK</button>
+    <h2 class="menu-title">About GREY FX</h2>
+    <div class="menu-copy">
+      <p><strong>Making Every Moment Unforgettable.</strong></p>
+      <p>GREY FX is a creative digital experience brand founded and managed by <strong>Sam</strong>, built around one simple idea: every special moment deserves something extraordinary.</p>
+      <p>From romantic surprises and heartfelt love messages to birthday celebrations, anniversaries, friendship memories, and festive wishes, we create personalized digital experiences that turn emotions into unforgettable memories.</p>
+      <p>We believe the best gifts aren't always wrapped in boxes. Sometimes, they're beautifully crafted moments shared through a link, a message, or an experience that brings a smile to someone's face.</p>
+      <p>Our mission is to make it easier for everyone to express love, celebrate relationships, and surprise the people who matter most.</p>
+      <p>Because behind every surprise, there's a feeling worth sharing.</p>
+      <p><strong>GREY FX — Turning Feelings Into Experiences.</strong></p>
+      <p><strong>Founder &amp; Admin:</strong> Sam</p>
+    </div>
+  </section>
+  <section class="menu-view" id="legalView" hidden>
+    <button class="menu-back" type="button" data-menu-back>← BACK</button>
+    <h2 class="menu-title">Privacy &amp; policies</h2>
+    <nav class="policy-nav" aria-label="Policies">
+      <a href="#privacy-policy">Privacy</a><a href="#terms-of-service">Terms</a><a href="#refund-policy">Refunds</a><a href="#cookie-policy">Cookies</a>
+    </nav>
+    <div class="menu-copy">
+      <section id="privacy-policy">
+        <h3>Privacy policy</h3>
+        <p><strong>GREY FX</strong> is a creative brand operated by Sam in India. For privacy questions or requests, email <a href="mailto:samedits@gmail.com">samedits@gmail.com</a>.</p>
+        <p>The project inquiry asks only for your first name and a description of your idea. The page does not submit these fields to a GREY FX server or keep a submission database. If you choose to continue, it copies the message to your clipboard and opens an Instagram direct-message link; you decide whether to paste and send it. Instagram then handles any message you send under its own privacy terms.</p>
+        <p>Do not enter payment details, passwords, sensitive information, or identifying information about a child. A parent or guardian must submit or approve an inquiry for anyone under 18. The age confirmation is self-declared; the site does not use age verification.</p>
+        <p>This site does not use analytics, advertising, or marketing email. It does not collect email addresses through a signup form. The hosting provider may process technical connection data needed to deliver the site. Links to Instagram and project websites leave GREY FX and are governed by those services' own practices.</p>
+        <p>You may email <a href="mailto:samedits@gmail.com">samedits@gmail.com</a> to request access to, correction of, or deletion of information you have shared directly with GREY FX. This site has no stored inquiry records to delete. Messages already sent through Instagram must also be managed through Instagram.</p>
+        <p><strong>Email unsubscribe:</strong> GREY FX does not send marketing email or run an email subscription list on this site, so no unsubscribe link currently applies.</p>
+      </section>
+      <section id="terms-of-service">
+        <h3>Terms of service</h3>
+        <p>This site showcases GREY FX work and lets visitors prepare an inquiry. It does not take orders or payments. Project availability, deliverables, timing, revisions, and price must be agreed in writing before payment by UPI.</p>
+        <p>No fees are added without prior written agreement. Any project-specific usage rights and delivery conditions will be confirmed in the written scope. Nothing here limits rights that cannot be limited under applicable Indian law.</p>
+        <p>The site is provided for general information and may change. Project links lead to external services; use of those services is subject to their own terms.</p>
+        <p>GREY FX supplied the logo and project videos displayed here. The self-hosted IBM Plex Mono and Inter Tight fonts are distributed under the SIL Open Font License; Three.js is distributed under the MIT License. Their license notices are included with the local assets.</p>
+      </section>
+      <section id="refund-policy">
+        <h3>Refund &amp; cancellation policy</h3>
+        <p>Payment, when agreed, is made by UPI outside this website. The project price and scope are agreed in writing before payment. Cancellations and refund requests are reviewed case-by-case and confirmed in writing, subject to applicable law.</p>
+        <p>For a project-specific cancellation or refund request, contact <a href="mailto:samedits@gmail.com">samedits@gmail.com</a> with the agreed project details. This site does not charge hidden fees or process payments.</p>
+      </section>
+      <section id="cookie-policy">
+        <h3>Cookie policy</h3>
+        <p>This website does not set cookies or use analytics or advertising trackers. Fonts and Three.js are served from this site's own assets. The notice shown on this site is informational; there are no optional cookies to accept or reject.</p>
+        <p>If you follow an external Instagram or project link, that service may use cookies or similar technologies under its own policy. This site cannot control those technologies.</p>
+      </section>
+      <section id="accessibility">
+        <h3>Accessibility</h3>
+        <p>The menu and inquiry form support keyboard operation, visible focus, and screen-reader labels. Project videos are also available through a keyboard-accessible project list. If you encounter an access barrier, email <a href="mailto:samedits@gmail.com">samedits@gmail.com</a>.</p>
+      </section>
+      <p><small>Last reviewed: 6 December 2026. These plain-language policies describe the current site; they are not legal advice.</small></p>
+    </div>
+  </section>
+</dialog>
+<aside id="cookieNotice" aria-label="Cookie notice">
+  <p>This site uses no cookies, analytics, or advertising trackers. External sites may use their own technologies when opened.</p>
+  <button id="cookieDetails" type="button">COOKIE DETAILS</button>
+  <button id="dismissCookieNotice" type="button">GOT IT</button>
+</aside>
+<script type="module">
+import * as THREE from 'three';
+
+const WORK = [
+  ['Christmas 3', 'christmas-3.mp4', 'https://sam03127.github.io/christmas-unwrapped/'],
+  ['Christmas 2', 'christmas-2.mp4', 'https://sam03127.github.io/grey-fx-7-doors-of-christmas/'],
+  ['Christmas 1', 'christmas-1.mp4', 'https://christmas-surprise.onrender.com/'],
+  ['Birthday 2', 'birthday-2.mp4', 'https://sam03127.github.io/birthday-surprise/'],
+  ['Memories', 'memories.mp4'],
+  ['BF Day', 'bf-day.mp4'],
+  ['Sorry', 'sorry.mp4'],
+  ['Birthday', 'birthday.mp4', 'https://sam03127.github.io/birthday-/'],
+  ['October 1', 'oct1.mp4', 'https://sam03127.github.io/love-surprise/love.html'],
+];
+const PROJECT_ROOT = './assets/projects/';
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const mix = (a, b, t) => a + (b - a) * t;
+const ease = t => t * t * (3 - 2 * t);
+const out = t => 1 - (1 - t) ** 3;
+const span = (p, a, b) => clamp((p - a) / (b - a));
+
+/* ---------- renderer ---------- */
+const canvas = $('gl');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setClearColor(0, 0);
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+const scene = new THREE.Scene();
+const FOV = 35, camera = new THREE.PerspectiveCamera(FOV, 1, .1, 100);
+
+/* ---------- ribbon path ---------- */
+let path, PATH_L = 1;
+const SAMPLES = 1200, pathP = [], pathT = [];
+const PH0 = -1.5, PH1 = Math.PI * 2 + 1.35;
+function buildPath() {
+  const pts = [];
+  for (let i = 0; i <= 160; i++) {
+    const t = i / 160, ph = mix(PH0, PH1, t), cs = Math.cos(ph), u = 2 * t - 1;
+    const depth = cs > 0 ? 7.6 + 16.4 * cs ** .9 : 7.6 + 2.2 * cs;
+    const edge = .84 + .5 * span(.14 - t, 0, .14) + .8 * span(t, .84, 1);
+    pts.push(new THREE.Vector3(edge * Math.sin(ph) * depth * .561, .5 * Math.sign(u) * Math.abs(u) ** 1.4 * depth * .63, -depth));
+  }
+  path = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+  path.arcLengthDivisions = 1500;
+  PATH_L = path.getLength(); pathP.length = pathT.length = 0;
+  for (let i = 0; i <= SAMPLES; i++) { const u = i / SAMPLES; pathP.push(path.getPointAt(u)); pathT.push(path.getTangentAt(u)); }
+}
+const at = (s, op, ot) => {
+  const f = clamp(s / PATH_L) * SAMPLES, i = Math.min(SAMPLES - 1, Math.floor(f)), k = f - i;
+  op.lerpVectors(pathP[i], pathP[i + 1], k); ot.lerpVectors(pathT[i], pathT[i + 1], k).normalize();
+};
+
+/* ---------- cards ---------- */
+const CARD_W = 2.1, CARD_H = 1.32, GAP = .03, STEP = CARD_W + GAP, NX = 28, NY = 3;
+const vs = `varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const fs = `uniform sampler2D map;uniform vec2 cover;uniform float aspect,ready,radius;varying vec2 vUv;
+void main(){
+  vec2 q=(abs(vUv-.5)-.5)*vec2(aspect,1.)+radius;
+  float d=length(max(q,0.))+min(max(q.x,q.y),0.)-radius;
+  float px=fwidth(d),a=1.-smoothstep(-px,px,d);
+  if(a<.01)discard;
+  vec2 uv=vUv;if(!gl_FrontFacing)uv.x=1.-uv.x;
+  vec3 c=mix(vec3(.075),texture2D(map,(uv-.5)*cover+.5).rgb,ready);
+  float edge=smoothstep(-.012-px,-.012,d);
+  gl_FragColor=vec4(mix(c,vec3(1.),edge*.1),a);
+}`;
+const cards = WORK.map(([title, src], i) => {
+  const v = document.createElement('video');
+  Object.assign(v, {crossOrigin:'anonymous', muted:true, loop:true, playsInline:true, preload:'auto', src:PROJECT_ROOT + src});
+  v.setAttribute('playsinline', '');
+  const tex = new THREE.VideoTexture(v);
+  tex.colorSpace = THREE.NoColorSpace; tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+  const geo = new THREE.PlaneGeometry(1, 1, NX, NY);
+  const mat = new THREE.ShaderMaterial({vertexShader:vs, fragmentShader:fs, transparent:true, side:THREE.DoubleSide,
+    uniforms:{map:{value:tex}, cover:{value:new THREE.Vector2(1, 1)}, aspect:{value:CARD_W / CARD_H}, ready:{value:0}, radius:{value:.018}}});
+  const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; scene.add(mesh);
+  const c = {i, title, v, tex, geo, mat, mesh, rect:null, hovered:false, hoverScale:1};
+  v.addEventListener('loadeddata', () => {
+    const va = v.videoWidth / v.videoHeight, ca = CARD_W / CARD_H;
+    mat.uniforms.cover.value.set(va > ca ? ca / va : 1, va > ca ? 1 : va / ca);
+    mat.uniforms.ready.value = 1;
+  });
+  return c;
+});
+
+/* ---------- layout ---------- */
+const GZ = 8;
+let W = 1, H = 1, asp = 1, cols = 3, rows = 2, tanH = .3153, expanded=false, expandProgress=0;
+function resize() {
+  W = innerWidth; H = innerHeight; asp = W / H;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(W, H, false);
+  camera.aspect = asp; camera.fov = asp < 16 / 9 ? Math.atan(.561 / asp) * 360 / Math.PI : FOV; camera.updateProjectionMatrix();
+  tanH = Math.tan(camera.fov * Math.PI / 360);
+  cols = asp < .9 ? 2 : 3;
+  rows = expanded ? (asp < .9 ? 5 : 3) : (asp < .9 ? 3 : 2);
+}
+addEventListener('resize', resize); resize(); buildPath();
+function grid(i) {
+  const vh = 2 * GZ * tanH, vw = vh * asp, gw = vw * (cols === 3 ? .74 : .88), gap = gw * .017;
+  const cw = (gw - gap * (cols - 1)) / cols, ch = cw / (CARD_W / CARD_H), gh = ch * rows + gap * 1.6 * (rows - 1);
+  const c = i % cols, r = Math.floor(i / cols);
+  return {x:-gw / 2 + cw / 2 + c * (cw + gap), y:gh / 2 - ch / 2 - r * (ch + gap * 1.6), w:cw, h:ch, vw, vh, c, r};
+}
+
+/* ---------- scroll ---------- */
+let target = 0, p = 0, frozen = false;
+const readScroll = () => { const t = $('track'); target = clamp(scrollY / (t.offsetHeight - innerHeight)); };
+addEventListener('scroll', readScroll, {passive:true}); readScroll();
+const explore = $('explore');
+explore.addEventListener('click', () => {
+  if (expanded) return;
+  expanded = true;
+  rows = asp < .9 ? 5 : 3;
+  explore.textContent = 'SHOWING ALL PROJECTS';
+  explore.classList.remove('visible');
+});
+
+/* ---------- pose ---------- */
+const op = new THREE.Vector3(), ot = new THREE.Vector3(), up = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), vp = new THREE.Vector3();
+function poseRibbon(c, head) {
+  const pos = c.geo.attributes.position, centre = head - c.i * STEP;
+  for (let iy = 0; iy <= NY; iy++) for (let ix = 0; ix <= NX; ix++) {
+    const k = iy * (NX + 1) + ix, lu = ix / NX - .5, lv = .5 - iy / NY;
+    at(centre + lu * CARD_W, op, ot);
+    up.copy(Y).addScaledVector(ot, -Y.dot(ot)).normalize();
+    vp.copy(op).addScaledVector(up, lv * CARD_H);
+    pos.setXYZ(k, vp.x, vp.y, vp.z);
+  }
+  pos.needsUpdate = true;
+}
+function poseGrid(c, q) {
+  const g = grid(c.i), pos = c.geo.attributes.position;
+  const dx = (g.c - (cols - 1) / 2) * 1.2 + (cols === 3 && g.c === 1 ? 0 : 0), dy = g.r < rows / 2 ? 1 : -1;
+  const ox = dx * g.vw * .62 * (1 - q), oy = dy * g.vh * (g.c === 1 ? .95 : .34) * (1 - q), tilt = (1 - q) * .22 * (g.c - 1 || .5) * dy;
+  const cs = Math.cos(tilt), sn = Math.sin(tilt);
+  c.hoverScale += ((c.hovered ? 1.07 : 1) - c.hoverScale) * .22;
+  const cx = g.x + ox, cy = g.y + oy;
+  for (let iy = 0; iy <= NY; iy++) for (let ix = 0; ix <= NX; ix++) {
+    const k = iy * (NX + 1) + ix, x = (ix / NX - .5) * g.w * c.hoverScale, y = (.5 - iy / NY) * g.h * c.hoverScale;
+    pos.setXYZ(k, cx + x * cs - y * sn, cy + x * sn + y * cs, -GZ + (c.hoverScale - 1) * 3 - (1 - q) * .6 * Math.sin(ix / NX * Math.PI));
+  }
+  pos.needsUpdate = true;
+  c.rect = g;
+}
+
+const RIB_A = .14, RIB_B = .63;
+function setVideos(fn) { cards.forEach(c => fn(c)); }
+function render() {
+  const pp = p;
+  const rise = 1 - out(span(pp, 0, .12));
+  const run = mix(-50, 76, span(pp, 0, .58));
+  $('l1').style.transform = `translate3d(${run}vw,${rise * 34}vh,0)`;
+  $('l2').style.transform = `translate3d(${-run}vw,${rise * 34}vh,0)`;
+  const capA = 1 - span(pp, .52, .57);
+  $('cap').style.opacity = capA; $('cap').style.transform = `translate(-50%,calc(-50% + ${rise * 34}vh))`;
+  const intro = 1 - span(pp, 0, .05);
+  for (const id of ['hint', 'pager', 'cross', 'glow']) $(id).style.opacity = intro;
+  $('rule').style.transform = `scaleX(${ease(span(pp, .72, .86))})`;
+  $('rule').style.top = '50%';
+  explore.classList.toggle('visible', pp > .86 && !expanded);
+  expandProgress += ((expanded ? 1 : 0) - expandProgress) * .075;
+  const pr = span(pp, RIB_A, RIB_B), head = mix(0, PATH_L + cards.length * STEP, pr);
+  for (const c of cards) {
+    const s = head - c.i * STEP, end = PATH_L - CARD_W;
+    if (s < end) {
+      c.mesh.visible = s > CARD_W; c.rect = null;
+      if (c.mesh.visible) poseRibbon(c, head);
+    } else if (c.i < (expanded ? cards.length : 6)) {
+      const st = mix(RIB_A, RIB_B, (end + c.i * STEP) / (PATH_L + cards.length * STEP));
+      const railQ = out(span(pp, st, st + .13));
+      const q = c.i < 6 ? railQ : railQ * expandProgress;
+      c.mesh.visible = q > .001;
+      if (c.mesh.visible) poseGrid(c, q);
+    } else { c.mesh.visible = false; c.rect = null; }
+  }
+  renderer.render(scene, camera);
+}
+
+/* ---------- hover ---------- */
+const openProject = $('openProject');
+let hoveredCard = null;
+function clearProjectHover() {
+  hoveredCard = null;
+  for (const c of cards) c.hovered = false;
+  openProject.classList.remove('visible');
+}
+$('stage').addEventListener('pointermove', e => {
+  let hit = null;
+  if (p > .86) {
+    const nx = (e.clientX / W - .5), ny = (.5 - e.clientY / H);
+    for (const c of cards) {
+      const g = c.rect;
+      if (!g || !c.mesh.visible) continue;
+      const x = nx * g.vw, y = ny * g.vh;
+      if (Math.abs(x - g.x) < g.w / 2 && Math.abs(y - g.y) < g.h / 2) hit = c;
+    }
+  }
+  hoveredCard = hit;
+  for (const c of cards) c.hovered = c === hit;
+  if (hit) {
+    openProject.textContent = `${hit.title} — OPEN PROJECT`;
+    openProject.setAttribute('aria-label', `Open ${hit.title} project`);
+    openProject.style.left = `${W / 2 + hit.rect.x / hit.rect.vw * W}px`;
+    openProject.style.top = `${H / 2 - hit.rect.y / hit.rect.vh * H}px`;
+    openProject.classList.add('visible');
+  } else {
+    openProject.classList.remove('visible');
+  }
+});
+$('stage').addEventListener('pointerleave', clearProjectHover);
+
+const projectDialog = $('projectDialog'), projectPlayer = $('projectPlayer');
+function openProjectIndex(index) {
+  const project = WORK[index];
+  if (!project) return;
+  const projectUrl = project[2];
+  if (projectUrl) {
+    location.assign(projectUrl);
+    return;
+  }
+  $('projectTitle').textContent = project[0];
+  projectPlayer.src = PROJECT_ROOT + project[1];
+  projectPlayer.load();
+  projectDialog.showModal();
+  projectPlayer.play().catch(() => {});
+}
+openProject.addEventListener('click', () => {
+  if (hoveredCard) openProjectIndex(hoveredCard.i);
+});
+document.querySelectorAll('[data-project-index]').forEach(button => {
+  button.addEventListener('click', () => openProjectIndex(Number(button.dataset.projectIndex)));
+});
+function closeProjectDialog() {
+  projectPlayer.pause();
+  projectPlayer.removeAttribute('src');
+  projectPlayer.load();
+}
+$('closeProject').addEventListener('click', () => projectDialog.close());
+projectDialog.addEventListener('close', closeProjectDialog);
+$('dismissCookieNotice').addEventListener('click', () => $('cookieNotice').hidden = true);
+
+const siteMenu = $('siteMenu'), menuToggle = $('menuToggle');
+const menuViews = [$('menuHome'), $('createView'), $('aboutView'), $('legalView')];
+const INSTAGRAM_DM = 'https://ig.me/m/greyfx.co';
+menuToggle.addEventListener('click', () => {
+  siteMenu.showModal();
+  menuToggle.setAttribute('aria-expanded', 'true');
+});
+function closeSiteMenu() {
+  if (siteMenu.open) siteMenu.close();
+}
+siteMenu.addEventListener('close', () => menuToggle.setAttribute('aria-expanded', 'false'));
+$('menuClose').addEventListener('click', closeSiteMenu);
+siteMenu.addEventListener('click', e => {
+  if (e.target === siteMenu) closeSiteMenu();
+});
+function showMenuView(view) {
+  for (const section of menuViews) {
+    section.hidden = section !== view;
+    section.classList.remove('active');
+  }
+  view.hidden = false;
+  void view.offsetWidth;
+  view.classList.add('active');
+}
+document.querySelectorAll('[data-menu-back]').forEach(button => {
+  button.addEventListener('click', () => showMenuView($('menuHome')));
+});
+$('startProject').addEventListener('click', () => {
+  $('formStatus').textContent = '';
+  $('dmLink').style.display = 'none';
+  $('projectInquiry').reset();
+  showMenuView($('createView'));
+  $('createView').querySelector('input').focus({preventScroll:true});
+});
+$('aboutButton').addEventListener('click', () => showMenuView($('aboutView')));
+$('legalButton').addEventListener('click', () => showMenuView($('legalView')));
+$('cookieDetails').addEventListener('click', () => {
+  if (!siteMenu.open) siteMenu.showModal();
+  menuToggle.setAttribute('aria-expanded', 'true');
+  showMenuView($('legalView'));
+  requestAnimationFrame(() => $('cookie-policy').scrollIntoView({block:'start'}));
+});
+$('seeProjects').addEventListener('click', () => {
+  expanded = true;
+  rows = asp < .9 ? 5 : 3;
+  closeSiteMenu();
+  scrollTo({top:( $('track').offsetHeight - innerHeight) * .9, behavior:'smooth'});
+});
+$('projectInquiry').addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = new FormData(e.currentTarget);
+  const firstName = String(form.get('firstName') || '').trim();
+  const idea = String(form.get('projectIdea') || '').trim();
+  if (!firstName || !idea) return;
+  const message = `Hi GREY FX! My name is ${firstName}. I'd like to create a project: ${idea}`;
+  window.open(INSTAGRAM_DM, '_blank', 'noopener,noreferrer');
+  $('dmLink').href = INSTAGRAM_DM;
+  $('dmLink').style.display = 'inline-block';
+  try {
+    await navigator.clipboard.writeText(message);
+    $('formStatus').textContent = 'Your message is copied. Paste it into the Instagram DM to send your idea.';
+  } catch {
+    $('formStatus').textContent = 'Instagram DM opened. Copy your project details below and paste them into the chat.';
+    $('formStatus').textContent += ` Message: ${message}`;
+  }
+});
+
+/* ---------- loop ---------- */
+function loop() {
+  if (!frozen) {
+    p += (target - p) * .09;
+    if (Math.abs(target - p) < .00005) p = target;
+    for (const c of cards) {
+      if (c.mesh.visible && c.v.paused) c.v.play().catch(() => {});
+      else if (!c.mesh.visible && !c.v.paused) c.v.pause();
+    }
+    render();
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
