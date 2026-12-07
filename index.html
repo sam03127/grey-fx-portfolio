@@ -122,12 +122,24 @@ body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:
 .offer-prices{justify-content:flex-start;gap:3px}
 .offer-prices strong{font-size:16px;font-weight:600;letter-spacing:-.03em}
 .offer-prices s,.offer-prices span{color:var(--mid);font:400 9px 'IBM Plex Mono',monospace}
-#buyNow{display:flex;align-items:center;justify-content:center;min-height:27px;padding:0 6px;border-radius:7px;background:linear-gradient(135deg,#d9f0ff,#91c8ea);color:#142d40;text-decoration:none;font:600 8px 'IBM Plex Mono',monospace;letter-spacing:.06em;white-space:nowrap;pointer-events:auto;transition:filter .2s,transform .2s}
+#buyNow{display:flex;align-items:center;justify-content:center;min-height:27px;padding:0 6px;border:0;border-radius:7px;background:linear-gradient(135deg,#d9f0ff,#91c8ea);color:#142d40;text-decoration:none;font:600 8px 'IBM Plex Mono',monospace;letter-spacing:.06em;white-space:nowrap;pointer-events:auto;transition:filter .2s,transform .2s;cursor:pointer}
 #buyNow:hover{filter:brightness(1.08);transform:translateY(-1px)}
 #buyNow:focus-visible{outline:2px solid #8fc8ef;outline-offset:2px}
-#openProductProject{justify-self:end;color:var(--mid);font:400 8px 'IBM Plex Mono',monospace;letter-spacing:.05em;text-decoration:none;pointer-events:auto}
+#openProductProject{justify-self:end;padding:0;border:0;background:transparent;color:var(--mid);font:400 8px 'IBM Plex Mono',monospace;letter-spacing:.05em;text-decoration:none;pointer-events:auto;cursor:pointer}
 #openProductProject:hover{color:var(--ink)}
 #openProductProject:focus-visible{outline:2px solid #8fc8ef;outline-offset:2px}
+#checkoutDialog{width:min(440px,calc(100vw - 32px));max-width:none;padding:26px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 24px 80px var(--deep-shadow)}
+#checkoutDialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(8px)}
+#checkoutDialog h2{margin:0 0 8px;font-size:22px;font-weight:500}
+#checkoutDialog p{color:var(--copy);font-size:13px;line-height:1.55}
+#checkoutForm{display:grid;gap:14px}
+#checkoutForm label{display:grid;gap:7px;color:var(--copy);font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.04em;text-transform:uppercase}
+#checkoutForm input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;outline:none;background:var(--input);color:var(--ink);font:400 15px 'Inter Tight',system-ui,sans-serif;text-transform:none}
+#checkoutForm input:focus{border-color:var(--ink)}
+#checkoutForm button{min-height:42px;padding:10px 14px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font:500 10px 'IBM Plex Mono',monospace;cursor:pointer}
+#checkoutForm button:disabled{opacity:.55;cursor:wait}
+#checkoutCancel{justify-self:start!important;padding:0 4px!important;background:transparent!important;color:var(--mid)!important}
+#checkoutStatus{min-height:1.4em;margin:0}
 :root[data-theme="light"] #projectOffer{border-color:rgba(52,104,145,.24);background:rgba(239,247,253,.95);box-shadow:0 12px 32px rgba(47,78,105,.18),inset 0 1px rgba(255,255,255,.9)}
 :root[data-theme="light"] .offer-badge{color:#397fae}
 #projectDialog{width:min(900px,92vw);max-width:none;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:0 24px 80px var(--deep-shadow);transition:background .55s ease,color .55s ease}
@@ -185,18 +197,18 @@ body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:
       <div class="offer-meta"><span class="offer-product" id="offerProduct"></span><span class="offer-badge">WINTER SALE</span></div>
       <div class="offer-actions">
         <div class="offer-prices" aria-label="₹299 winter sale price, regular price ₹399"><strong>₹299</strong><s>₹399</s></div>
-        <a id="buyNow" href="#" aria-label="Pay ₹299 in a UPI app">BUY NOW ↗</a>
+        <button id="buyNow" type="button" aria-label="Continue to secure UPI checkout">BUY NOW ↗</button>
       </div>
-      <a id="openProductProject" href="#">OPEN PROJECT ↗</a>
+      <button id="openProductProject" type="button">GET ACCESS ↗</button>
     </div>
     <button id="explore" type="button">EXPLORE MORE PROJECTS</button>
     <nav class="visually-hidden" aria-label="All projects">
       <button type="button" data-project-index="0">Open Christmas 3 project</button>
-      <a href="#" data-buy-index="0">Buy Christmas 3 for ₹299 using UPI</a>
+      <button type="button" data-buy-index="0">Buy Christmas 3 for ₹299 using UPI</button>
       <button type="button" data-project-index="1">Open Christmas 2 project</button>
-      <a href="#" data-buy-index="1">Buy Christmas 2 for ₹299 using UPI</a>
+      <button type="button" data-buy-index="1">Buy Christmas 2 for ₹299 using UPI</button>
       <button type="button" data-project-index="2">Open Christmas 1 project</button>
-      <a href="#" data-buy-index="2">Buy Christmas 1 for ₹299 using UPI</a>
+      <button type="button" data-buy-index="2">Buy Christmas 1 for ₹299 using UPI</button>
       <button type="button" data-project-index="3">Open Birthday 2 project</button>
       <button type="button" data-project-index="4">Open Memories project</button>
       <button type="button" data-project-index="5">Open BF Day project</button>
@@ -259,27 +271,28 @@ body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:
       <section id="privacy-policy">
         <h3>Privacy policy</h3>
         <p><strong>GREY FX</strong> is a creative brand operated by Sam in India. For privacy questions or requests, email <a href="mailto:samedits@gmail.com">samedits@gmail.com</a>.</p>
-        <p>The project inquiry asks only for your first name and a description of your idea. The page does not submit these fields to a GREY FX server or keep a submission database. If you choose to continue, it copies the message to your clipboard and opens an Instagram direct-message link; you decide whether to paste and send it. Instagram then handles any message you send under its own privacy terms.</p>
+        <p>The project inquiry asks for your first name and a description of your idea. The site copies that message to your clipboard and opens an Instagram direct-message link; you decide whether to paste and send it. Instagram then handles any message you send under its own privacy terms.</p>
+        <p>For Christmas 1, 2, or 3 purchases, GREY FX collects the email address you enter and stores the project, order, payment status, and delivery status needed to verify payment and provide access. Razorpay processes the payment; GREY FX does not collect or store UPI PINs, card numbers, or bank credentials. The access email is sent through the configured Gmail SMTP account. The email contains a private access link; the server stores only a hash of its access token. Razorpay and Google process information under their own privacy policies.</p>
         <p>Do not enter payment details, passwords, sensitive information, or identifying information about a child. A parent or guardian must submit or approve an inquiry for anyone under 18. The age confirmation is self-declared; the site does not use age verification.</p>
-        <p>This site does not use analytics, advertising, or marketing email. It does not collect email addresses through a signup form. The hosting provider may process technical connection data needed to deliver the site. Links to Instagram and project websites leave GREY FX and are governed by those services' own practices.</p>
-        <p>You may email <a href="mailto:samedits@gmail.com">samedits@gmail.com</a> to request access to, correction of, or deletion of information you have shared directly with GREY FX. This site has no stored inquiry records to delete. Messages already sent through Instagram must also be managed through Instagram.</p>
-        <p><strong>Email unsubscribe:</strong> GREY FX does not send marketing email or run an email subscription list on this site, so no unsubscribe link currently applies.</p>
+        <p>This site does not use analytics, advertising, or marketing email. The hosting provider may process technical connection data needed to deliver the site. Purchase records are retained only as needed for delivery, support, accounting, and legal obligations. Links to Instagram and project websites leave GREY FX and are governed by those services' own practices.</p>
+        <p>You may email <a href="mailto:samedits@gmail.com">samedits@gmail.com</a> to request access to, correction of, or deletion of personal information, subject to records GREY FX must retain for legal or accounting purposes. Messages already sent through Instagram must also be managed through Instagram.</p>
+        <p><strong>Email:</strong> Purchase emails are transactional and contain the purchased project access link. GREY FX does not send marketing email through this checkout.</p>
       </section>
       <section id="terms-of-service">
         <h3>Terms of service</h3>
-        <p>This site showcases GREY FX work and lets visitors prepare an inquiry. Christmas 1, 2, and 3 display a ₹299 winter-sale price (regular price ₹399). Their Buy Now links open an external UPI app with the amount and project name prefilled. This site does not process or verify payments. Confirm delivery details with GREY FX before paying.</p>
+        <p>This site showcases GREY FX work and lets visitors prepare an inquiry. Christmas 1, 2, and 3 are offered for ₹299 each (regular price ₹399). Checkout is provided by Razorpay and offers available UPI apps on supported devices, or a QR flow on desktop. GREY FX verifies captured payment on its server before emailing a private project access link. Payment and delivery are subject to applicable law and the refund policy below.</p>
         <p>No fees are added without prior written agreement. Any project-specific usage rights and delivery conditions will be confirmed in the written scope. Nothing here limits rights that cannot be limited under applicable Indian law.</p>
         <p>The site is provided for general information and may change. Project links lead to external services; use of those services is subject to their own terms.</p>
         <p>GREY FX supplied the logo and project videos displayed here. The self-hosted IBM Plex Mono and Inter Tight fonts are distributed under the SIL Open Font License; Three.js is distributed under the MIT License. Their license notices are included with the local assets.</p>
       </section>
       <section id="refund-policy">
         <h3>Refund &amp; cancellation policy</h3>
-        <p>Payments are made in an external UPI app; this website does not collect or verify them. Confirm project delivery details with GREY FX before paying. Cancellations and refund requests are reviewed case-by-case and confirmed in writing, subject to applicable law.</p>
-        <p>For a project-specific cancellation or refund request, contact <a href="mailto:samedits@gmail.com">samedits@gmail.com</a> with the agreed project details. This site does not charge hidden fees or process payments.</p>
+        <p>Payments are processed by Razorpay. If you have a cancellation or refund request, contact GREY FX promptly at <a href="mailto:samedits@gmail.com">samedits@gmail.com</a> with the order email and project name. Requests are handled in accordance with applicable law and the circumstances of the order.</p>
+        <p>Do not email payment credentials, UPI PINs, or card details. The payment provider handles payment method details.</p>
       </section>
       <section id="cookie-policy">
         <h3>Cookie policy</h3>
-        <p>This website does not set cookies or use analytics or advertising trackers. Fonts and Three.js are served from this site's own assets. The notice shown on this site is informational; there are no optional cookies to accept or reject.</p>
+        <p>The portfolio itself does not use analytics or advertising trackers. After a verified purchase, the protected project host sets a necessary Secure, HttpOnly cookie to remember project access. Razorpay Checkout may use its own technologies while processing payment. There are no optional GREY FX analytics or advertising cookies to accept or reject.</p>
         <p>If you follow an external Instagram or project link, that service may use cookies or similar technologies under its own policy. This site cannot control those technologies.</p>
       </section>
       <section id="accessibility">
@@ -290,18 +303,31 @@ body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:
     </div>
   </section>
 </dialog>
+<dialog id="checkoutDialog" aria-labelledby="checkoutHeading">
+  <form id="checkoutForm">
+    <h2 id="checkoutHeading">Get your project</h2>
+    <p id="checkoutProduct"></p>
+    <label for="checkoutEmail">Email for your private project link</label>
+    <input id="checkoutEmail" type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+    <p>₹299 today <s>₹399</s>. Choose an available UPI app in Razorpay Checkout; on desktop, use the displayed QR code.</p>
+    <button id="checkoutSubmit" type="submit">CONTINUE TO UPI PAYMENT</button>
+    <button id="checkoutCancel" type="button">CANCEL</button>
+    <p id="checkoutStatus" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
 <aside id="cookieNotice" aria-label="Cookie notice">
-  <p>This site uses no cookies, analytics, or advertising trackers. External sites may use their own technologies when opened.</p>
+  <p>The portfolio uses no analytics or advertising trackers. Protected projects use a necessary access cookie after purchase.</p>
   <button id="cookieDetails" type="button">COOKIE DETAILS</button>
   <button id="dismissCookieNotice" type="button">GOT IT</button>
 </aside>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script type="module">
 import * as THREE from 'three';
 
 const WORK = [
-  ['Christmas 3', 'christmas-3.mp4', 'https://sam03127.github.io/christmas-unwrapped/'],
-  ['Christmas 2', 'christmas-2.mp4', 'https://sam03127.github.io/grey-fx-7-doors-of-christmas/'],
-  ['Christmas 1', 'christmas-1.mp4', 'https://christmas-surprise.onrender.com/'],
+  ['Christmas 3', 'christmas-3.mp4'],
+  ['Christmas 2', 'christmas-2.mp4'],
+  ['Christmas 1', 'christmas-1.mp4'],
   ['Birthday 2', 'birthday-2.mp4', 'https://sam03127.github.io/birthday-surprise/'],
   ['Memories', 'memories.mp4'],
   ['BF Day', 'bf-day.mp4'],
@@ -309,23 +335,8 @@ const WORK = [
   ['Birthday', 'birthday.mp4', 'https://sam03127.github.io/birthday-/'],
   ['October 1', 'oct1.mp4', 'https://sam03127.github.io/love-surprise/love.html'],
 ];
-const UPI_ID = '8978202129-2@ibl';
-const PAYEE_NAME = 'Grey FX Services';
-function upiPaymentLink(project) {
-  const params = new URLSearchParams({
-    pa: UPI_ID,
-    pn: PAYEE_NAME,
-    am: '299',
-    cu: 'INR',
-    tn: `GREY FX ${project} purchase`,
-  });
-  return `upi://pay?${params}`;
-}
-document.querySelectorAll('[data-buy-index]').forEach(link => {
-  const project = WORK[Number(link.dataset.buyIndex)];
-  if (!project || Number(link.dataset.buyIndex) > 2) return;
-  link.href = upiPaymentLink(project[0]);
-});
+const CHECKOUT_API = 'https://christmas-surprise.onrender.com/checkout';
+const PRODUCT_IDS = ['christmas-3', 'christmas-2', 'christmas-1'];
 const PROJECT_ROOT = './assets/projects/';
 const $ = id => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -494,6 +505,9 @@ function render() {
 const openProject = $('openProject');
 const projectOffer = $('projectOffer');
 const buyNow = $('buyNow');
+const checkoutDialog = $('checkoutDialog');
+const checkoutForm = $('checkoutForm');
+let selectedProjectIndex = null;
 const stage = $('stage');
 let hoveredCard = null;
 let touchSelection = false;
@@ -539,10 +553,9 @@ function updateProjectHover(e) {
       projectOffer.style.top = `${centerY}px`;
       projectOffer.style.width = `${Math.max(118, Math.min(210, cardWidth - 8))}px`;
       $('offerProduct').textContent = hit.title.toUpperCase();
-      buyNow.href = upiPaymentLink(hit.title);
-      buyNow.setAttribute('aria-label', `Pay ₹299 for ${hit.title} using UPI`);
-      $('openProductProject').href = WORK[hit.i][2];
-      $('openProductProject').setAttribute('aria-label', `Open ${hit.title} project`);
+      selectedProjectIndex = hit.i;
+      buyNow.setAttribute('aria-label', `Continue to secure UPI checkout for ${hit.title}`);
+      $('openProductProject').setAttribute('aria-label', `Get access to ${hit.title}`);
     }
   } else {
     openProject.classList.remove('visible');
@@ -594,6 +607,96 @@ function closeProjectDialog() {
 }
 $('closeProject').addEventListener('click', () => projectDialog.close());
 projectDialog.addEventListener('close', closeProjectDialog);
+function openCheckout(index) {
+  if (index < 0 || index > 2) return;
+  selectedProjectIndex = index;
+  const projectName = WORK[index][0];
+  $('checkoutProduct').textContent = `${projectName} — ₹299 (regular price ₹399). Your private project link will be emailed after payment is verified.`;
+  $('checkoutStatus').textContent = '';
+  $('checkoutSubmit').disabled = false;
+  checkoutDialog.showModal();
+  $('checkoutEmail').focus();
+}
+buyNow.addEventListener('click', () => openCheckout(selectedProjectIndex));
+$('openProductProject').addEventListener('click', () => openCheckout(selectedProjectIndex));
+document.querySelectorAll('[data-buy-index]').forEach(button => {
+  button.addEventListener('click', () => openCheckout(Number(button.dataset.buyIndex)));
+});
+$('checkoutCancel').addEventListener('click', () => checkoutDialog.close());
+checkoutForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (selectedProjectIndex === null || !checkoutForm.reportValidity()) return;
+  const submit = $('checkoutSubmit');
+  const status = $('checkoutStatus');
+  submit.disabled = true;
+  status.textContent = 'Creating your secure order…';
+  try {
+    if (!window.Razorpay) throw new Error('Secure checkout is unavailable. Please refresh and try again.');
+    const orderResponse = await fetch(`${CHECKOUT_API}/orders`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        projectId: PRODUCT_IDS[selectedProjectIndex],
+        email: $('checkoutEmail').value.trim(),
+      }),
+    });
+    const order = await orderResponse.json();
+    if (!orderResponse.ok) throw new Error(order.message || 'Could not start checkout. Please try again.');
+    const razorpay = new window.Razorpay({
+      key: order.keyId,
+      amount: order.amount,
+      currency: order.currency,
+      name: 'GREY FX',
+      description: `${order.projectName} — Winter Sale`,
+      order_id: order.orderId,
+      prefill: { email: order.email },
+      config: {
+        display: {
+          blocks: { upi: { name: 'Pay by UPI', instruments: [{ method: 'upi' }] } },
+          sequence: ['block.upi'],
+          preferences: { show_default_blocks: false },
+        },
+      },
+      handler: async payment => {
+        status.textContent = 'Verifying your payment…';
+        try {
+          const verificationResponse = await fetch(`${CHECKOUT_API}/verify`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              orderId: payment.razorpay_order_id,
+              paymentId: payment.razorpay_payment_id,
+              signature: payment.razorpay_signature,
+            }),
+          });
+          const result = await verificationResponse.json();
+          if (!verificationResponse.ok) throw new Error(result.message || 'We could not verify the payment yet.');
+          status.textContent = result.delivery === 'sent'
+            ? 'Payment verified. Your private project link is on its way by email.'
+            : 'Payment verified. Your access email is being retried; please check your inbox shortly.';
+          submit.disabled = true;
+        } catch (error) {
+          status.textContent = error instanceof Error
+            ? `${error.message} If your UPI app shows payment completed, do not pay again; contact samedits@gmail.com.`
+            : 'Payment received, but verification is delayed. Please contact samedits@gmail.com before trying again.';
+          submit.disabled = false;
+        }
+      },
+      modal: {
+        ondismiss: () => {
+          if (!status.textContent) status.textContent = 'Checkout closed. You can try again when ready.';
+          submit.disabled = false;
+        },
+      },
+      theme: { color: '#91c8ea' },
+    });
+    status.textContent = 'Choose a UPI app or scan the QR code to pay.';
+    razorpay.open();
+  } catch (error) {
+    status.textContent = error instanceof Error ? error.message : 'Checkout could not start.';
+    submit.disabled = false;
+  }
+});
 $('themeToggle').addEventListener('click', e => {
   const toggle = e.currentTarget;
   const lightMode = document.documentElement.dataset.theme !== 'light';
