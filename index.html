@@ -36,8 +36,9 @@ body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:
 #glow{position:absolute;left:0;right:0;top:0;z-index:2;height:42%;background:linear-gradient(rgba(248,239,226,.09),rgba(248,239,226,0))}
 #cross{position:absolute;left:32px;right:32px;top:37.5%;height:1px;background:var(--line)}
 #cross i{position:absolute;left:50%;top:-.62em;margin-left:-.3em;font:400 13px 'IBM Plex Mono',monospace;color:var(--mid);background:var(--bg);padding:0 .3em;line-height:1.2}
-.logo{display:flex;align-items:center;gap:0;font-size:0;line-height:0}
-.logo img{display:block;width:56px;height:56px;object-fit:contain;mix-blend-mode:screen}
+.logo{display:inline-flex;align-items:center;color:var(--ink);font:600 clamp(21px,2.1vw,27px)/1 'Inter Tight',system-ui,sans-serif;letter-spacing:.11em;text-decoration:none;white-space:nowrap;transition:opacity .2s,color .55s ease}
+.logo:hover{opacity:.78}
+.logo:focus-visible{outline:2px solid #8fc8ef;outline-offset:5px;border-radius:2px}
 .acts{display:flex;align-items:center;gap:7px;pointer-events:auto}
 .acts a,.acts button{display:flex;align-items:center;gap:9px;height:32px;padding:0 15px;border:1px solid var(--control-border);border-radius:99px;color:var(--ink);background:rgba(247,238,226,.075);backdrop-filter:blur(14px) saturate(130%);box-shadow:0 8px 28px rgba(18,13,9,.12),inset 0 1px rgba(255,255,255,.08);text-decoration:none;font:500 12px 'Inter Tight',system-ui,sans-serif;letter-spacing:.06em;cursor:pointer;transition:background .2s,color .2s,transform .2s}
 .acts a:hover,.acts button:hover{background:var(--ink);color:var(--bg)}
@@ -120,7 +121,7 @@ body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:
 #explore.visible{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #explore:hover{background:var(--ink);color:var(--bg)}
 @media (max-width:760px){
-  .top{left:18px;right:18px;top:18px}.logo img{width:44px;height:44px}.bot{left:18px;right:18px;bottom:18px;grid-template-columns:1fr auto}.bot .mid{display:none}
+  .top{left:18px;right:18px;top:18px}.logo{font-size:20px;letter-spacing:.1em}.bot{left:18px;right:18px;bottom:18px;grid-template-columns:1fr auto}.bot .mid{display:none}
   #hint,#pager{display:none}.bot p{max-width:17em;font-size:11px}.bot .r{gap:6px;max-width:52vw;flex-wrap:wrap;justify-content:flex-end;font-size:9px}.create-project{min-height:30px;padding:0 8px;font-size:8px}.theme-toggle{min-height:36px;padding:4px 9px 4px 5px;font-size:8px}.theme-switch{width:40px;height:24px}.theme-knob{width:16px;height:16px}:root[data-theme="light"] .theme-knob{transform:translateX(16px)}
   #siteMenu{max-height:90svh;padding:24px;border-radius:14px}.menu-head{margin-bottom:24px}.menu-title{margin-bottom:18px}.menu-action{padding:15px 0}.menu-copy{font-size:14px;line-height:1.65}
   #cookieNotice{bottom:12px;align-items:flex-start;font-size:12px}
@@ -141,7 +142,7 @@ body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:
     <canvas id="gl" aria-hidden="true"></canvas>
     <div id="hint">START A PROJECT &nbsp;→</div>
     <header class="top">
-      <a class="logo" href="#" aria-label="GREY FX home"><img src="./assets/grey-fx-logo.jpg" alt="GREY FX"></a>
+      <a class="logo" href="#" aria-label="GREY FX home">GREY FX</a>
       <div id="pager"><span>←</span><span>→</span></div>
       <nav class="acts"><a href="https://www.instagram.com/greyfx.co?utm_source=ig_web_button_share_sheet&amp;knvt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer"><i></i>CONTACT</a><button id="menuToggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="siteMenu">MENU<b></b></button></nav>
     </header>
