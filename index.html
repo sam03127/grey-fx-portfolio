@@ -107,11 +107,29 @@ body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:
 #cookieNotice button:hover{background:var(--ink);color:var(--bg)}
 .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .visually-hidden:focus,.visually-hidden:focus-within{z-index:30;top:82px;left:24px;width:auto;height:auto;margin:0;padding:12px 16px;overflow:visible;clip:auto;border:1px solid var(--line);border-radius:8px;background:#111;color:var(--ink);white-space:normal}
-.visually-hidden button{display:block;width:100%;padding:7px;border:0;background:transparent;color:inherit;text-align:left;font:400 12px 'Inter Tight',system-ui,sans-serif;cursor:pointer}
-.visually-hidden button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.visually-hidden button,.visually-hidden a{display:block;width:100%;padding:7px;border:0;background:transparent;color:inherit;text-align:left;text-decoration:none;font:400 12px 'Inter Tight',system-ui,sans-serif;cursor:pointer}
+.visually-hidden button:focus-visible,.visually-hidden a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 #rule{position:absolute;left:3.5vw;right:3.5vw;top:50%;height:1px;background:var(--line);transform-origin:left;transform:scaleX(0)}
 #openProject{position:absolute;left:0;top:0;padding:10px 15px;border:0;background:var(--ink);color:var(--bg);border-radius:99px;font:600 11.5px 'Inter Tight',system-ui,sans-serif;letter-spacing:.04em;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.94);transition:opacity .16s,transform .2s;white-space:nowrap;z-index:5;cursor:pointer}
+#openProject[hidden]{display:none}
 #openProject.visible{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+#projectOffer{position:absolute;z-index:6;display:grid;gap:4px;padding:8px 10px;border:1px solid rgba(248,239,226,.2);border-radius:12px;background:rgba(24,22,20,.88);backdrop-filter:blur(16px) saturate(135%);box-shadow:0 12px 32px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.1);color:var(--ink);pointer-events:none;transform:translate(-50%,-50%);transition:background .45s ease,border-color .45s ease,color .45s ease}
+#projectOffer[hidden]{display:none}
+.offer-meta,.offer-prices{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}
+.offer-product{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.04em}
+.offer-badge{flex:none;color:#a7d9f8;font:500 8px 'IBM Plex Mono',monospace;letter-spacing:.04em}
+.offer-actions{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.offer-prices{justify-content:flex-start;gap:3px}
+.offer-prices strong{font-size:16px;font-weight:600;letter-spacing:-.03em}
+.offer-prices s,.offer-prices span{color:var(--mid);font:400 9px 'IBM Plex Mono',monospace}
+#buyNow{display:flex;align-items:center;justify-content:center;min-height:27px;padding:0 6px;border-radius:7px;background:linear-gradient(135deg,#d9f0ff,#91c8ea);color:#142d40;text-decoration:none;font:600 8px 'IBM Plex Mono',monospace;letter-spacing:.06em;white-space:nowrap;pointer-events:auto;transition:filter .2s,transform .2s}
+#buyNow:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#buyNow:focus-visible{outline:2px solid #8fc8ef;outline-offset:2px}
+#openProductProject{justify-self:end;color:var(--mid);font:400 8px 'IBM Plex Mono',monospace;letter-spacing:.05em;text-decoration:none;pointer-events:auto}
+#openProductProject:hover{color:var(--ink)}
+#openProductProject:focus-visible{outline:2px solid #8fc8ef;outline-offset:2px}
+:root[data-theme="light"] #projectOffer{border-color:rgba(52,104,145,.24);background:rgba(239,247,253,.95);box-shadow:0 12px 32px rgba(47,78,105,.18),inset 0 1px rgba(255,255,255,.9)}
+:root[data-theme="light"] .offer-badge{color:#397fae}
 #projectDialog{width:min(900px,92vw);max-width:none;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:0 24px 80px var(--deep-shadow);transition:background .55s ease,color .55s ease}
 #projectDialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(8px)}
 #projectDialog video{display:block;width:100%;max-height:76vh;object-fit:contain;background:#050505;border-radius:6px}
@@ -123,6 +141,7 @@ body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:
 @media (max-width:760px){
   .top{left:18px;right:18px;top:18px}.logo{font-size:20px;letter-spacing:.1em}.bot{left:18px;right:18px;bottom:18px;grid-template-columns:1fr auto}.bot .mid{display:none}
   #hint,#pager{display:none}.bot p{max-width:17em;font-size:11px}.bot .r{gap:6px;max-width:52vw;flex-wrap:wrap;justify-content:flex-end;font-size:9px}.create-project{min-height:30px;padding:0 8px;font-size:8px}.theme-toggle{min-height:36px;padding:4px 9px 4px 5px;font-size:8px}.theme-switch{width:40px;height:24px}.theme-knob{width:16px;height:16px}:root[data-theme="light"] .theme-knob{transform:translateX(16px)}
+  #projectOffer{padding:7px 8px}.offer-product{font-size:8px}.offer-badge{font-size:7px}.offer-actions{gap:3px}.offer-prices strong{font-size:14px}.offer-prices s{font-size:8px}#buyNow{padding:0 3px;font-size:7px;letter-spacing:.02em}
   #siteMenu{max-height:90svh;padding:24px;border-radius:14px}.menu-head{margin-bottom:24px}.menu-title{margin-bottom:18px}.menu-action{padding:15px 0}.menu-copy{font-size:14px;line-height:1.65}
   #cookieNotice{bottom:12px;align-items:flex-start;font-size:12px}
 }
@@ -161,12 +180,23 @@ body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:
         <span>VIEW SHOWREEL</span>
       </div>
     </footer>
-    <button id="openProject" type="button" aria-label="Open project">OPEN PROJECT</button>
+    <button id="openProject" type="button" aria-label="Open project" hidden>OPEN PROJECT</button>
+    <div id="projectOffer" hidden>
+      <div class="offer-meta"><span class="offer-product" id="offerProduct"></span><span class="offer-badge">WINTER SALE</span></div>
+      <div class="offer-actions">
+        <div class="offer-prices" aria-label="₹299 winter sale price, regular price ₹399"><strong>₹299</strong><s>₹399</s></div>
+        <a id="buyNow" href="#" aria-label="Pay ₹299 in a UPI app">BUY NOW ↗</a>
+      </div>
+      <a id="openProductProject" href="#">OPEN PROJECT ↗</a>
+    </div>
     <button id="explore" type="button">EXPLORE MORE PROJECTS</button>
     <nav class="visually-hidden" aria-label="All projects">
       <button type="button" data-project-index="0">Open Christmas 3 project</button>
+      <a href="#" data-buy-index="0">Buy Christmas 3 for ₹299 using UPI</a>
       <button type="button" data-project-index="1">Open Christmas 2 project</button>
+      <a href="#" data-buy-index="1">Buy Christmas 2 for ₹299 using UPI</a>
       <button type="button" data-project-index="2">Open Christmas 1 project</button>
+      <a href="#" data-buy-index="2">Buy Christmas 1 for ₹299 using UPI</a>
       <button type="button" data-project-index="3">Open Birthday 2 project</button>
       <button type="button" data-project-index="4">Open Memories project</button>
       <button type="button" data-project-index="5">Open BF Day project</button>
@@ -237,14 +267,14 @@ body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:
       </section>
       <section id="terms-of-service">
         <h3>Terms of service</h3>
-        <p>This site showcases GREY FX work and lets visitors prepare an inquiry. It does not take orders or payments. Project availability, deliverables, timing, revisions, and price must be agreed in writing before payment by UPI.</p>
+        <p>This site showcases GREY FX work and lets visitors prepare an inquiry. Christmas 1, 2, and 3 display a ₹299 winter-sale price (regular price ₹399). Their Buy Now links open an external UPI app with the amount and project name prefilled. This site does not process or verify payments. Confirm delivery details with GREY FX before paying.</p>
         <p>No fees are added without prior written agreement. Any project-specific usage rights and delivery conditions will be confirmed in the written scope. Nothing here limits rights that cannot be limited under applicable Indian law.</p>
         <p>The site is provided for general information and may change. Project links lead to external services; use of those services is subject to their own terms.</p>
         <p>GREY FX supplied the logo and project videos displayed here. The self-hosted IBM Plex Mono and Inter Tight fonts are distributed under the SIL Open Font License; Three.js is distributed under the MIT License. Their license notices are included with the local assets.</p>
       </section>
       <section id="refund-policy">
         <h3>Refund &amp; cancellation policy</h3>
-        <p>Payment, when agreed, is made by UPI outside this website. The project price and scope are agreed in writing before payment. Cancellations and refund requests are reviewed case-by-case and confirmed in writing, subject to applicable law.</p>
+        <p>Payments are made in an external UPI app; this website does not collect or verify them. Confirm project delivery details with GREY FX before paying. Cancellations and refund requests are reviewed case-by-case and confirmed in writing, subject to applicable law.</p>
         <p>For a project-specific cancellation or refund request, contact <a href="mailto:samedits@gmail.com">samedits@gmail.com</a> with the agreed project details. This site does not charge hidden fees or process payments.</p>
       </section>
       <section id="cookie-policy">
@@ -279,6 +309,23 @@ const WORK = [
   ['Birthday', 'birthday.mp4', 'https://sam03127.github.io/birthday-/'],
   ['October 1', 'oct1.mp4', 'https://sam03127.github.io/love-surprise/love.html'],
 ];
+const UPI_ID = '8978202129-2@ibl';
+const PAYEE_NAME = 'Grey FX Services';
+function upiPaymentLink(project) {
+  const params = new URLSearchParams({
+    pa: UPI_ID,
+    pn: PAYEE_NAME,
+    am: '299',
+    cu: 'INR',
+    tn: `GREY FX ${project} purchase`,
+  });
+  return `upi://pay?${params}`;
+}
+document.querySelectorAll('[data-buy-index]').forEach(link => {
+  const project = WORK[Number(link.dataset.buyIndex)];
+  if (!project || Number(link.dataset.buyIndex) > 2) return;
+  link.href = upiPaymentLink(project[0]);
+});
 const PROJECT_ROOT = './assets/projects/';
 const $ = id => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -445,13 +492,20 @@ function render() {
 
 /* ---------- hover ---------- */
 const openProject = $('openProject');
+const projectOffer = $('projectOffer');
+const buyNow = $('buyNow');
+const stage = $('stage');
 let hoveredCard = null;
+let touchSelection = false;
 function clearProjectHover() {
   hoveredCard = null;
+  touchSelection = false;
   for (const c of cards) c.hovered = false;
   openProject.classList.remove('visible');
+  openProject.hidden = true;
+  projectOffer.hidden = true;
 }
-$('stage').addEventListener('pointermove', e => {
+function updateProjectHover(e) {
   let hit = null;
   if (p > .86) {
     const nx = (e.clientX / W - .5), ny = (.5 - e.clientY / H);
@@ -465,16 +519,52 @@ $('stage').addEventListener('pointermove', e => {
   hoveredCard = hit;
   for (const c of cards) c.hovered = c === hit;
   if (hit) {
-    openProject.textContent = `${hit.title} — OPEN PROJECT`;
-    openProject.setAttribute('aria-label', `Open ${hit.title} project`);
-    openProject.style.left = `${W / 2 + hit.rect.x / hit.rect.vw * W}px`;
-    openProject.style.top = `${H / 2 - hit.rect.y / hit.rect.vh * H}px`;
-    openProject.classList.add('visible');
+    const isChristmas = hit.i < 3;
+    const centerX = W / 2 + hit.rect.x / hit.rect.vw * W;
+    const centerY = H / 2 - hit.rect.y / hit.rect.vh * H;
+    const cardWidth = hit.rect.w / hit.rect.vw * W;
+    openProject.hidden = isChristmas;
+    if (!isChristmas) {
+      openProject.textContent = `${hit.title} — OPEN PROJECT`;
+      openProject.setAttribute('aria-label', `Open ${hit.title} project`);
+      openProject.style.left = `${centerX}px`;
+      openProject.style.top = `${centerY}px`;
+      openProject.classList.add('visible');
+    } else {
+      openProject.classList.remove('visible');
+    }
+    projectOffer.hidden = !isChristmas;
+    if (isChristmas) {
+      projectOffer.style.left = `${centerX}px`;
+      projectOffer.style.top = `${centerY}px`;
+      projectOffer.style.width = `${Math.max(118, Math.min(210, cardWidth - 8))}px`;
+      $('offerProduct').textContent = hit.title.toUpperCase();
+      buyNow.href = upiPaymentLink(hit.title);
+      buyNow.setAttribute('aria-label', `Pay ₹299 for ${hit.title} using UPI`);
+      $('openProductProject').href = WORK[hit.i][2];
+      $('openProductProject').setAttribute('aria-label', `Open ${hit.title} project`);
+    }
   } else {
     openProject.classList.remove('visible');
+    openProject.hidden = true;
+    projectOffer.hidden = true;
   }
+}
+stage.addEventListener('pointermove', updateProjectHover);
+stage.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'touch') return;
+  updateProjectHover(e);
+  touchSelection = Boolean(hoveredCard);
 });
-$('stage').addEventListener('pointerleave', clearProjectHover);
+stage.addEventListener('pointerleave', () => {
+  if (!touchSelection) clearProjectHover();
+});
+document.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'touch' && !stage.contains(e.target)) clearProjectHover();
+});
+addEventListener('scroll', () => {
+  if (touchSelection) clearProjectHover();
+}, {passive:true});
 
 const projectDialog = $('projectDialog'), projectPlayer = $('projectPlayer');
 function openProjectIndex(index) {
