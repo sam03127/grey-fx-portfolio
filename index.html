@@ -178,16 +178,16 @@ body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:
     </div>
     <button id="explore" type="button">EXPLORE MORE PROJECTS</button>
     <nav class="visually-hidden" aria-label="All projects">
-      <button type="button" data-project-index="0">Open Christmas 3 project</button>
-      <button type="button" data-project-index="1">Open Christmas 2 project</button>
-      <button type="button" data-project-index="2">Open Christmas 1 project</button>
-      <button type="button" data-project-index="3">Open Birthday 2 project</button>
-      <button type="button" data-project-index="4">Open Memories project</button>
-      <button type="button" data-project-index="5">Open BF Day project</button>
-      <button type="button" data-project-index="6">Open Sorry project</button>
-      <button type="button" data-project-index="7">Open Birthday project</button>
-      <button type="button" data-project-index="8">Open October 1 project</button>
-      <button type="button" data-project-index="9">Open New Year project</button>
+      <button type="button" data-project-index="0">Open New Year project</button>
+      <button type="button" data-project-index="1">Open Christmas 3 project</button>
+      <button type="button" data-project-index="2">Open Christmas 2 project</button>
+      <button type="button" data-project-index="3">Open Christmas 1 project</button>
+      <button type="button" data-project-index="4">Open Birthday 2 project</button>
+      <button type="button" data-project-index="5">Open Memories project</button>
+      <button type="button" data-project-index="6">Open BF Day project</button>
+      <button type="button" data-project-index="7">Open Sorry project</button>
+      <button type="button" data-project-index="8">Open Birthday project</button>
+      <button type="button" data-project-index="9">Open October 1 project</button>
     </nav>
   </main>
 </div>
@@ -283,6 +283,7 @@ body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:
 import * as THREE from 'three';
 
 const WORK = [
+  ['New Year', 'new-year.mp4', 'https://sam03127.github.io/unwritten-2027/'],
   ['Christmas 3', 'christmas-3.mp4', 'https://sam03127.github.io/christmas-unwrapped/'],
   ['Christmas 2', 'christmas-2.mp4', 'https://sam03127.github.io/grey-fx-7-doors-of-christmas/'],
   ['Christmas 1', 'christmas-1.mp4', 'https://christmas-surprise.onrender.com/'],
@@ -292,7 +293,6 @@ const WORK = [
   ['Sorry', 'sorry.mp4'],
   ['Birthday', 'birthday.mp4', 'https://sam03127.github.io/birthday-/'],
   ['October 1', 'oct1.mp4', 'https://sam03127.github.io/love-surprise/love.html'],
-  ['New Year', 'new-year.mp4', 'https://sam03127.github.io/unwritten-2027/'],
 ];
 const PROJECT_ROOT = './assets/projects/';
 const $ = id => document.getElementById(id);
@@ -486,12 +486,12 @@ function updateProjectHover(e) {
   hoveredCard = hit;
   for (const c of cards) c.hovered = c === hit;
   if (hit) {
-    const isChristmas = hit.i < 3;
+    const hasExternalProject = Boolean(WORK[hit.i][2]);
     const centerX = W / 2 + hit.rect.x / hit.rect.vw * W;
     const centerY = H / 2 - hit.rect.y / hit.rect.vh * H;
     const cardWidth = hit.rect.w / hit.rect.vw * W;
-    openProject.hidden = isChristmas;
-    if (!isChristmas) {
+    openProject.hidden = hasExternalProject;
+    if (!hasExternalProject) {
       openProject.textContent = `${hit.title} — OPEN PROJECT`;
       openProject.setAttribute('aria-label', `Open ${hit.title} project`);
       openProject.style.left = `${centerX}px`;
@@ -500,8 +500,8 @@ function updateProjectHover(e) {
     } else {
       openProject.classList.remove('visible');
     }
-    projectOffer.hidden = !isChristmas;
-    if (isChristmas) {
+    projectOffer.hidden = !hasExternalProject;
+    if (hasExternalProject) {
       projectOffer.style.left = `${centerX}px`;
       projectOffer.style.top = `${centerY}px`;
       projectOffer.style.width = `${Math.max(118, Math.min(210, cardWidth - 8))}px`;
