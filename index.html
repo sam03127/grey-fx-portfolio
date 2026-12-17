@@ -45,7 +45,8 @@ body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:
 .acts a i{width:6px;height:6px;border-radius:50%;background:currentColor}
 .acts a b{display:block;width:13px;height:7px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
 #hint{position:absolute;left:50%;top:33px;z-index:8;transform:translateX(-50%);font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--ink);padding-bottom:6px;border-bottom:1px solid var(--line)}
-.bot{position:absolute;left:32px;right:32px;bottom:26px;z-index:8;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 12px;border:1px solid var(--glass-border);border-radius:18px;background:var(--glass);backdrop-filter:blur(16px) saturate(120%);box-shadow:0 14px 50px var(--glass-shadow),inset 0 1px var(--glass-highlight);font-size:12.5px;line-height:1.35;pointer-events:none;transition:background .55s ease,border-color .55s ease,box-shadow .55s ease}
+.bot{position:absolute;left:32px;right:32px;bottom:26px;z-index:8;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 12px;border:1px solid var(--glass-border);border-radius:18px;background:var(--glass);backdrop-filter:blur(16px) saturate(120%);box-shadow:0 14px 50px var(--glass-shadow),inset 0 1px var(--glass-highlight);font-size:12.5px;line-height:1.35;pointer-events:none;transition:opacity .35s ease,visibility .35s ease,background .55s ease,border-color .55s ease,box-shadow .55s ease}
+.bot.is-hidden{opacity:0;visibility:hidden}
 .bot .theme-toggle{justify-self:start;pointer-events:auto}
 .bot p{color:var(--ink);max-width:21em}
 .bot .mid{justify-self:center;font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em}
@@ -395,6 +396,7 @@ const readScroll = () => { const t = $('track'); target = clamp(scrollY / (t.off
 addEventListener('scroll', readScroll, {passive:true}); readScroll();
 const explore = $('explore');
 const scrollDown = $('scrollDown');
+const bottomBar = document.querySelector('.bot');
 scrollDown.addEventListener('click', () => {
   const maxScroll = $('track').offsetHeight - innerHeight;
   scrollTo({top: Math.min(scrollY + innerHeight * .8, maxScroll), behavior:'smooth'});
@@ -439,6 +441,7 @@ const RIB_A = .14, RIB_B = .63;
 function setVideos(fn) { cards.forEach(c => fn(c)); }
 function render() {
   const pp = p;
+  bottomBar.classList.toggle('is-hidden', pp > RIB_A);
   const rise = 1 - out(span(pp, 0, .12));
   const run = mix(-50, 76, span(pp, 0, .58));
   $('l1').style.transform = `translate3d(${run}vw,${rise * 34}vh,0)`;
