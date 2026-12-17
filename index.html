@@ -15,7 +15,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);transition:background-color .55s ease}
 body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .55s ease,color .55s ease}
-#track{height:900vh}
+#track{height:450vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:var(--stage-bg);transition:background .65s ease}
 .stage:before{content:"";position:absolute;inset:-12%;z-index:-1;background:var(--ambient-bg);filter:blur(18px);transform:rotate(-5deg);transition:background .65s ease}
 .stage:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:
@@ -121,6 +121,10 @@ body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:
 #openProductProject:hover{color:var(--ink)}
 #openProductProject:focus-visible{outline:2px solid #8fc8ef;outline-offset:2px}
 :root[data-theme="light"] #projectOffer{border-color:rgba(52,104,145,.24);background:rgba(239,247,253,.95);box-shadow:0 12px 32px rgba(47,78,105,.18),inset 0 1px rgba(255,255,255,.9)}
+#scrollDown{position:absolute;left:50%;bottom:108px;z-index:8;transform:translateX(-50%);min-height:34px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--glass);backdrop-filter:blur(12px);color:var(--ink);font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.06em;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+#scrollDown:hover{background:var(--ink);color:var(--bg)}
+#scrollDown:focus-visible{outline:2px solid #8fc8ef;outline-offset:3px}
+#scrollDown[hidden]{display:none}
 #projectDialog{width:min(900px,92vw);max-width:none;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:0 24px 80px var(--deep-shadow);transition:background .55s ease,color .55s ease}
 #projectDialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(8px)}
 #projectDialog video{display:block;width:100%;max-height:76vh;object-fit:contain;background:#050505;border-radius:6px}
@@ -177,17 +181,18 @@ body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:
       <a id="openProductProject" href="#">OPEN PROJECT ↗</a>
     </div>
     <button id="explore" type="button">EXPLORE MORE PROJECTS</button>
+    <button id="scrollDown" type="button" aria-label="Scroll down to explore projects">SCROLL TO EXPLORE ↓</button>
     <nav class="visually-hidden" aria-label="All projects">
-      <button type="button" data-project-index="0">Open New Year project</button>
-      <button type="button" data-project-index="1">Open Christmas 3 project</button>
-      <button type="button" data-project-index="2">Open Christmas 2 project</button>
-      <button type="button" data-project-index="3">Open Christmas 1 project</button>
-      <button type="button" data-project-index="4">Open Birthday 2 project</button>
-      <button type="button" data-project-index="5">Open Memories project</button>
-      <button type="button" data-project-index="6">Open BF Day project</button>
-      <button type="button" data-project-index="7">Open Sorry project</button>
-      <button type="button" data-project-index="8">Open Birthday project</button>
-      <button type="button" data-project-index="9">Open October 1 project</button>
+      <button type="button" data-project-index="0">Open Christmas 3 project</button>
+      <button type="button" data-project-index="1">Open Christmas 2 project</button>
+      <button type="button" data-project-index="2">Open Christmas 1 project</button>
+      <button type="button" data-project-index="3">Open Birthday 2 project</button>
+      <button type="button" data-project-index="4">Open Memories project</button>
+      <button type="button" data-project-index="5">Open BF Day project</button>
+      <button type="button" data-project-index="6">Open Sorry project</button>
+      <button type="button" data-project-index="7">Open Birthday project</button>
+      <button type="button" data-project-index="8">Open October 1 project</button>
+      <button type="button" data-project-index="9">Open New Year project</button>
     </nav>
   </main>
 </div>
@@ -283,7 +288,6 @@ body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:
 import * as THREE from 'three';
 
 const WORK = [
-  ['New Year', 'new-year.mp4', 'https://sam03127.github.io/unwritten-2027/'],
   ['Christmas 3', 'christmas-3.mp4', 'https://sam03127.github.io/christmas-unwrapped/'],
   ['Christmas 2', 'christmas-2.mp4', 'https://sam03127.github.io/grey-fx-7-doors-of-christmas/'],
   ['Christmas 1', 'christmas-1.mp4', 'https://christmas-surprise.onrender.com/'],
@@ -293,6 +297,7 @@ const WORK = [
   ['Sorry', 'sorry.mp4'],
   ['Birthday', 'birthday.mp4', 'https://sam03127.github.io/birthday-/'],
   ['October 1', 'oct1.mp4', 'https://sam03127.github.io/love-surprise/love.html'],
+  ['New Year', 'new-year.mp4', 'https://sam03127.github.io/unwritten-2027/'],
 ];
 const PROJECT_ROOT = './assets/projects/';
 const $ = id => document.getElementById(id);
@@ -389,6 +394,11 @@ let target = 0, p = 0, frozen = false;
 const readScroll = () => { const t = $('track'); target = clamp(scrollY / (t.offsetHeight - innerHeight)); };
 addEventListener('scroll', readScroll, {passive:true}); readScroll();
 const explore = $('explore');
+const scrollDown = $('scrollDown');
+scrollDown.addEventListener('click', () => {
+  const maxScroll = $('track').offsetHeight - innerHeight;
+  scrollTo({top: Math.min(scrollY + innerHeight * .8, maxScroll), behavior:'smooth'});
+});
 explore.addEventListener('click', () => {
   if (expanded) return;
   expanded = true;
@@ -440,6 +450,7 @@ function render() {
   $('rule').style.transform = `scaleX(${ease(span(pp, .72, .86))})`;
   $('rule').style.top = '50%';
   explore.classList.toggle('visible', pp > .86 && !expanded);
+  scrollDown.hidden = pp > .86 || expanded;
   expandProgress += ((expanded ? 1 : 0) - expandProgress) * .075;
   const pr = span(pp, RIB_A, RIB_B), head = mix(0, PATH_L + cards.length * STEP, pr);
   for (const c of cards) {
